@@ -1,0 +1,17 @@
+{
+  "name": "pulsecheck",
+  "version": "1.0.0",
+  "description": "API Reliability and Monitoring Platform",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "nodejs",
+    "api-monitoring",
+    "backend"
+  ],
+  "author": "",
+  "license": "ISC"
+}

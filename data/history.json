@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://jsonplaceholder.typicode.com/todos/1",
+    "statusCode": 200,
+    "responseTime": 889,
+    "healthy": true,
+    "failureReason": null,
+    "checkedAt": "2026-12-14T14:42:32.304Z"
+  },
+  {
+    "url": "https://jsonplaceholder.typicode.com/todos/1",
+    "statusCode": 200,
+    "responseTime": 135,
+    "healthy": false,
+    "failureReason": "Field mismatch for \"completed\": expected true, got false",
+    "checkedAt": "2026-12-14T14:42:36.421Z"
+  }
+]

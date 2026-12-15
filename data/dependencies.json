@@ -1,0 +1,18 @@
+{
+  "Checkout Service": {
+    "url": "https://jsonplaceholder.typicode.com/posts/1",
+    "dependsOn": [
+      "Order Service"
+    ]
+  },
+  "Order Service": {
+    "url": "https://jsonplaceholder.typicode.com/todos/1",
+    "dependsOn": [
+      "Payment Service"
+    ]
+  },
+  "Payment Service": {
+    "url": "https://jsonplaceholder.typicode.com/users/1",
+    "dependsOn": []
+  }
+}

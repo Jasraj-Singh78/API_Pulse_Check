@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulseCheck | API Reliability &amp; Incident Diagnosis</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="app-container">
+    <aside class="sidebar">
+        <h2 class="brand">Pulse<span>Check</span></h2>
+        <p class="sidebar-label">MONITORING</p>
+        <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+        <a href="#monitor" class="nav-link">◎ Check an API</a>
+        <a href="#workflows" class="nav-link">⇄ Workflows</a>
+        <a href="#diagnosis" class="nav-link">☍ Diagnosis</a>
+        <a href="#incidents" class="nav-link">⚠ Incident Report</a>
+        <a href="#history" class="nav-link">◷ History</a>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span> Monitoring service
+            <small>Node.js backend</small>
+        </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">RELIABILITY INTELLIGENCE</p>
+                <h1>API Reliability &amp; Incident Diagnosis</h1>
+                <p class="subtitle">Functional validation, multi-step workflows, dependency analysis, and evidence-based reports.</p>
+            </div>
+            <button class="btn btn-outline-light" id="refreshBtn">
+                ↻ Refresh
+            </button>
+        </header>
+
+        <div class="callout-panel">
+            <div class="callout-heading">What PulseCheck demonstrates</div>
+            <p class="mb-2">A reliability investigation for a simulated checkout journey: verify an API response, test a sequence of dependent steps, inspect recorded service dependencies, then compile incident evidence.</p>
+            <div class="demo-disclaimer"><strong>Demo data:</strong> the configured URLs use JSONPlaceholder public sample APIs. They simulate service roles for this academic demonstration; they do not process real orders or payments.</div>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                <button class="btn btn-sm btn-outline-info" id="loadHealthyDemo" type="button">Load healthy API example</button>
+                <button class="btn btn-sm btn-outline-warning" id="loadFailureDemo" type="button">Load functional-failure example</button>
+                <a class="btn btn-sm btn-outline-light" href="#workflows">Go to workflow demo ↓</a>
+            </div>
+        </div>
+
+        <div id="notice" class="notice" hidden></div>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <p>Total Checks</p>
+                <h2 id="totalChecks">—</h2>
+                <span>Recorded monitoring attempts</span>
+            </article>
+
+            <article class="stat-card">
+                <p>Successful Checks</p>
+                <h2 class="success-text" id="successfulChecks">—</h2>
+                <span>Passed HTTP &amp; functional rules</span>
+            </article>
+
+            <article class="stat-card">
+                <p>Failed Checks</p>
+                <h2 class="failure-text" id="failedChecks">—</h2>
+                <span>Network, SLA, or payload failures</span>
+            </article>
+
+            <article class="stat-card">
+                <p>Average Response</p>
+                <h2 id="averageResponse">—</h2>
+                <span>Across recorded checks</span>
+            </article>
+        </section>
+
+        <section class="panel" id="monitor">
+            <div class="section-heading">
+                <div>
+                    <h3>Check a Website or API</h3>
+                    <p>Check reachability, HTTP status, response-time limits, and expected JSON values.</p>
+                </div>
+                <span class="badge-text">FUNCTIONAL CHECK</span>
+            </div>
+
+            <form id="monitorForm">
+                <label for="targetUrl">Target URL</label>
+                <div class="input-row mb-3">
+                    <input type="url" id="targetUrl"
+                           placeholder="https://jsonplaceholder.typicode.com/todos/1"
+                           required>
+                    <button class="btn btn-primary" id="checkBtn" type="submit">
+                        Check API →
+                    </button>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label for="expectedStatus" class="form-label">Expected Status (optional)</label>
+                        <input type="number" class="form-control bg-dark text-light border-secondary"
+                               id="expectedStatus" placeholder="e.g. 200">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="maxResponseTime" class="form-label">Max Response Time ms (optional)</label>
+                        <input type="number" class="form-control bg-dark text-light border-secondary"
+                               id="maxResponseTime" placeholder="e.g. 1000">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="expectedFields" class="form-label">Expected JSON Fields (optional)</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               id="expectedFields" placeholder='e.g. {"completed": false}'>
+                    </div>
+                </div>
+            </form>
+
+            <div id="checkResult" class="result-box mt-3" hidden></div>
+        </section>
+
+        <section class="panel" id="workflows">
+            <div class="section-heading">
+                <div>
+                    <h3>Multi-Step API Workflow</h3>
+                    <p>Model a checkout journey. Steps run in order; later steps are skipped after the first failure.</p>
+                </div>
+                <span class="badge-text">WORKFLOW ENGINE</span>
+            </div>
+
+            <form id="workflowForm">
+                <div class="mb-3">
+                    <label for="workflowName" class="form-label">Workflow Name</label>
+                    <input type="text" class="form-control bg-dark text-light border-secondary"
+                           id="workflowName" value="Customer Checkout Flow" required>
+                </div>
+
+                <div class="mb-3">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                    <label for="workflowSteps" class="form-label mb-0">Workflow Steps (JSON Array)</label>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-outline-info" id="loadWorkflowSuccess" type="button">Load passing flow</button>
+                        <button class="btn btn-sm btn-outline-warning" id="loadWorkflowFailure" type="button">Load failure flow</button>
+                    </div>
+                </div>
+                    <textarea class="form-control bg-dark text-light border-secondary font-monospace"
+                              id="workflowSteps" rows="7" required>[
+  {
+    "name": "1. Verify User Profile",
+    "url": "https://jsonplaceholder.typicode.com/users/1",
+    "expectedStatus": 200,
+    "expectedFields": { "id": 1 }
+  },
+  {
+    "name": "2. Validate Payment Status",
+    "url": "https://jsonplaceholder.typicode.com/todos/1",
+    "expectedStatus": 200,
+    "expectedFields": { "completed": false }
+  },
+  {
+    "name": "3. Confirm Order",
+    "url": "https://jsonplaceholder.typicode.com/posts/1",
+    "expectedStatus": 200
+  }
+]</textarea>
+                </div>
+
+                <button class="btn btn-primary" id="runWorkflowBtn" type="submit">
+                    Run Workflow →
+                </button>
+            </form>
+
+            <div id="workflowResult" class="result-box mt-3" hidden></div>
+        </section>
+
+        <section class="panel" id="diagnosis">
+            <div class="section-heading">
+                <div>
+                    <h3>Dependency-Aware Diagnosis</h3>
+                    <p>Compare the latest recorded checks across a configured service and its dependencies. Run checks first.</p>
+                </div>
+                <span class="badge-text">DEPENDENCY GRAPH</span>
+            </div>
+
+            <form id="diagnosisForm" class="row g-3 align-items-end">
+                <div class="col-md-8">
+                    <label for="serviceSelect" class="form-label">Target Service</label>
+                    <select id="serviceSelect" class="form-select bg-dark text-light border-secondary" required>
+                        <option value="">Loading services...</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <button class="btn btn-primary w-100" id="diagnoseBtn" type="submit">
+                        Diagnose Service →
+                    </button>
+                </div>
+            </form>
+
+            <div id="diagnosisResult" class="result-box mt-3" hidden></div>
+        </section>
+
+        <section class="panel" id="incidents">
+            <div class="section-heading">
+                <div>
+                    <h3>Evidence-Based Incident Report</h3>
+                    <p>Combine failed endpoint checks and workflow runs into a downloadable evidence summary.</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-primary" id="generateReportBtn" type="button">
+                        Generate Report
+                    </button>
+                    <button class="btn btn-sm btn-outline-light" id="downloadReportBtn" type="button" disabled>
+                        Download JSON
+                    </button>
+                </div>
+            </div>
+
+            <div id="incidentReportResult" class="result-box mt-3" hidden></div>
+        </section>
+
+        <section class="panel" id="history">
+            <div class="section-heading">
+                <div>
+                    <h3>Monitoring History</h3>
+                    <p>Previously recorded checks and validation outcomes.</p>
+                </div>
+                <button class="btn btn-sm btn-outline-light"
+                        id="historyBtn">Reload History</button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table history-table">
+                    <thead>
+                        <tr>
+                            <th>Target URL</th>
+                            <th>Status</th>
+                            <th>Response Time</th>
+                            <th>Result</th>
+                            <th>Diagnostic Details</th>
+                            <th>Checked At</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="6">Loading history...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            PulseCheck · Built with JavaScript and Node.js
+        </footer>
+    </main>
+</div>
+
+<script src="/script.js"></script>
+</body>
+</html>

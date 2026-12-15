@@ -1,0 +1,88 @@
+[
+  {
+    "workflowName": "Simulated Checkout - Passing Run",
+    "healthy": true,
+    "totalSteps": 3,
+    "failedStep": null,
+    "failureReason": null,
+    "totalResponseTime": 1265,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "name": "1. Verify customer profile",
+        "url": "https://jsonplaceholder.typicode.com/users/1",
+        "method": "GET",
+        "status": "passed",
+        "statusCode": 200,
+        "responseTime": 1014,
+        "healthy": true,
+        "failureReason": null
+      },
+      {
+        "stepNumber": 2,
+        "name": "2. Validate payment response",
+        "url": "https://jsonplaceholder.typicode.com/todos/1",
+        "method": "GET",
+        "status": "passed",
+        "statusCode": 200,
+        "responseTime": 128,
+        "healthy": true,
+        "failureReason": null
+      },
+      {
+        "stepNumber": 3,
+        "name": "3. Confirm order response",
+        "url": "https://jsonplaceholder.typicode.com/posts/1",
+        "method": "GET",
+        "status": "passed",
+        "statusCode": 200,
+        "responseTime": 122,
+        "healthy": true,
+        "failureReason": null
+      }
+    ],
+    "checkedAt": "2026-12-14T14:42:24.992Z"
+  },
+  {
+    "workflowName": "Simulated Checkout - Failure Run",
+    "healthy": false,
+    "totalSteps": 3,
+    "failedStep": "2. Validate payment response (intentional mismatch)",
+    "failureReason": "[2. Validate payment response (intentional mismatch)] Field mismatch for \"completed\": expected true, got false",
+    "totalResponseTime": 1070,
+    "steps": [
+      {
+        "stepNumber": 1,
+        "name": "1. Verify customer profile (simulated)",
+        "url": "https://jsonplaceholder.typicode.com/users/1",
+        "method": "GET",
+        "status": "passed",
+        "statusCode": 200,
+        "responseTime": 936,
+        "healthy": true,
+        "failureReason": null
+      },
+      {
+        "stepNumber": 2,
+        "name": "2. Validate payment response (intentional mismatch)",
+        "url": "https://jsonplaceholder.typicode.com/todos/1",
+        "method": "GET",
+        "status": "failed",
+        "statusCode": 200,
+        "responseTime": 133,
+        "healthy": false,
+        "failureReason": "Field mismatch for \"completed\": expected true, got false",
+        "responseSnippet": "{\n  \"userId\": 1,\n  \"id\": 1,\n  \"title\": \"delectus aut autem\",\n  \"completed\": false\n}"
+      },
+      {
+        "stepNumber": 3,
+        "name": "3. Confirm order response",
+        "url": "https://jsonplaceholder.typicode.com/posts/1",
+        "status": "skipped",
+        "healthy": false,
+        "reason": "Skipped due to failure in \"2. Validate payment response (intentional mismatch)\""
+      }
+    ],
+    "checkedAt": "2026-12-14T14:42:42.525Z"
+  }
+]
